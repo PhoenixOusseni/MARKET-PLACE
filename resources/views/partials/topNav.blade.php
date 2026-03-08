@@ -66,7 +66,7 @@
                         <i class="bi bi-chevron-down topnav-arrow"></i>
                     </a>
                     <ul class="topnav-sub">
-                        <li>
+                        {{-- <li>
                             <a href="{{ route('gestions_entrees.index') }}" class="topnav-sub-item">
                                 <i class="bi bi-box-arrow-in-down"></i>
                                 <div>
@@ -83,7 +83,7 @@
                                     <small>Sorties de marchandise</small>
                                 </div>
                             </a>
-                        </li>
+                        </li> --}}
                         <li>
                             <a href="{{ route('gestions_transferts.index') }}" class="topnav-sub-item">
                                 <i class="bi bi-arrow-left-right"></i>
