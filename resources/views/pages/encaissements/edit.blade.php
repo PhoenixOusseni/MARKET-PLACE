@@ -22,7 +22,7 @@
 
     <section class="section">
         <div class="row">
-            <div class="col-lg-12">
+            <div class="col-lg-8">
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">Modifier l'Encaissement N°{{ $encaissement->code }}</h5>
@@ -164,6 +164,37 @@
                                 </button>
                             </div>
                         </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Conseils pour la Modification</h5>
+                        <hr>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-info-circle text-primary"></i>&nbsp;
+                                Assurez-vous de sélectionner la vente correcte pour éviter toute confusion dans les
+                                enregistrements.
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-info-circle text-primary"></i>&nbsp;
+                                Le montant encaissé ne doit pas dépasser le montant total de la vente. Si vous avez
+                                besoin de faire plusieurs encaissements pour une même vente, assurez-vous de les enregistrer
+                                correctement.
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-info-circle text-primary"></i>&nbsp;
+                                Utilisez les modes de paiement appropriés pour une meilleure gestion financière et pour
+                                faciliter les rapports ultérieurs.
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-info-circle text-primary"></i>&nbsp;
+                                En cas de doute ou de problème, n'hésitez pas à contacter l'administrateur du système pour
+                                obtenir de l'aide.
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>

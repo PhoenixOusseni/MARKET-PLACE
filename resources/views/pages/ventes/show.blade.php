@@ -15,20 +15,20 @@
             </div>
             <div class="d-flex gap-2">
                 <a href="{{ route('gestions_ventes.index') }}" class="btn btn-primary btn-sm">
-                    <i class="bi bi-arrow-left"></i>
+                    <i class="bi bi-arrow-left"></i> Retour
                 </a>
                 <a href="{{ route('gestions_ventes.edit', $vente->id) }}" class="btn btn-warning btn-sm">
-                    <i class="bi bi-pencil-square"></i>
+                    <i class="bi bi-pencil-square"></i> Modifier
                 </a>
                 <a href="#" class="btn btn-success btn-sm" onclick="window.open('{{ route('ventes.print', $vente->id) }}', '_blank')">
-                    <i class="bi bi-printer"></i>
+                    <i class="bi bi-printer"></i> Imprimer
                 </a>
                 <form action="{{ route('gestions_ventes.destroy', $vente->id) }}" method="POST" class="d-inline"
                     onsubmit="return confirm('tes-vous sûr de vouloir supprimer cette vente ?');">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-danger btn-sm">
-                        <i class="bi bi-trash"></i>
+                        <i class="bi bi-trash"></i> Supprimer
                     </button>
                 </form>
             </div>

@@ -37,10 +37,11 @@
 
     <section class="section">
         <div class="row">
-            <div class="col-lg-12">
+            <div class="col-lg-10">
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title mb-3">Modification de l'Achat</h5>
+                        <hr>
 
                         @if (session('error'))
                             <div class="alert alert-danger alert-dismissible fade show" role="alert">
@@ -186,6 +187,36 @@
                     </div>
                 </div>
             </div>
+
+            <div class="col-lg-2">
+                <div style="position: sticky; top: 80px;">
+
+                    <!-- Nb articles -->
+                    <div class="card mb-3 border-0 shadow-sm">
+                        <div class="card-body text-center py-3"
+                             style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px;">
+                            <div class="text-white mb-1">
+                                <i class="bi bi-box-seam fs-3"></i>
+                            </div>
+                            <p class="text-white-50 small mb-1 fw-semibold text-uppercase" style="font-size:.7rem; letter-spacing:.05rem;">Articles</p>
+                            <h3 id="articles-count" class="fw-bold text-white mb-0">{{ $achat->details->count() }}</h3>
+                        </div>
+                    </div>
+
+                    <!-- Montant total -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center py-3"
+                             style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border-radius: 8px;">
+                            <div class="text-white mb-1">
+                                <i class="bi bi-cash-stack fs-3"></i>
+                            </div>
+                            <p class="text-white-50 small mb-1 fw-semibold text-uppercase" style="font-size:.7rem; letter-spacing:.05rem;">Montant Total</p>
+                            <h6 id="total-display" class="fw-bold text-white mb-0">{{ number_format($achat->montant_total, 0, ',', ' ') }} FCFA</h6>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
         </div>
     </section>
 
@@ -253,11 +284,28 @@
         function addArticleEvents(row) {
             const articleSelect = row.querySelector('.article-select');
             const prixUnitaireInput = row.querySelector('.prix-unitaire-input');
+            const quantiteInput = row.querySelector('.quantite-input');
 
             $(articleSelect).on('select2:select', function(e) {
                 const data = e.params.data;
                 if (data.prix) prixUnitaireInput.value = data.prix;
+                updateTotal();
             });
+
+            prixUnitaireInput.addEventListener('input', updateTotal);
+            quantiteInput.addEventListener('input', updateTotal);
+        }
+
+        // Calculer et afficher le montant total et le nombre d'articles
+        function updateTotal() {
+            let total = 0;
+            document.querySelectorAll('.article-row').forEach(function(row) {
+                const qte = parseFloat(row.querySelector('.quantite-input').value) || 0;
+                const prix = parseFloat(row.querySelector('.prix-unitaire-input').value) || 0;
+                total += qte * prix;
+            });
+            document.getElementById('total-display').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+            document.getElementById('articles-count').textContent = document.querySelectorAll('.article-row').length;
         }
 
         // Ajouter un article
@@ -319,6 +367,7 @@
             initSelect2Article(newArticle.querySelector('.select2-article'));
             initSelect2Depot(newArticle.querySelector('.select2-depot'));
             addArticleEvents(newArticle);
+            updateTotal();
         });
 
         // Supprimer un article
@@ -331,6 +380,7 @@
                     const hadAddBtn = !!row.querySelector('.add-article');
                     $(row).find('.select2-article, .select2-depot').select2('destroy');
                     row.remove();
+                    updateTotal();
                     if (hadAddBtn) {
                         const newLastRow = container.querySelector('.article-row:last-child');
                         if (newLastRow && !newLastRow.querySelector('.add-article')) {
@@ -355,6 +405,7 @@
             initSelect2Article();
             initSelect2Depot();
             document.querySelectorAll('.article-row').forEach(row => addArticleEvents(row));
+            updateTotal();
         });
     </script>
 @endsection

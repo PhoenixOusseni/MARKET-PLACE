@@ -39,7 +39,7 @@
 
     <section class="section">
         <div class="row">
-            <div class="col-lg-12">
+            <div class="col-lg-10">
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">Modifier la Vente</h5>
@@ -105,39 +105,6 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <label for="numero_vehicule" class="small">Numéro de Véhicule</label>
-                                        <input type="text"
-                                            class="form-control @error('numero_vehicule') is-invalid @enderror"
-                                            id="numero_vehicule" name="numero_vehicule"
-                                            value="{{ old('numero_vehicule', $vente->numero_vehicule) }}"
-                                            placeholder="Ex: AB-1234-CD">
-                                        @error('numero_vehicule')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <label for="chauffeur" class="small">Chauffeur</label>
-                                        <input type="text" class="form-control @error('chauffeur') is-invalid @enderror"
-                                            id="chauffeur" name="chauffeur"
-                                            value="{{ old('chauffeur', $vente->chauffeur) }}"
-                                            placeholder="Nom du chauffeur">
-                                        @error('chauffeur')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-12 mb-3">
-                                        <label for="observation" class="small">Observation</label>
-                                        <textarea class="form-control @error('observation') is-invalid @enderror" id="observation" name="observation"
-                                            rows="2" placeholder="Observations...">{{ old('observation', $vente->observation) }}</textarea>
-                                        @error('observation')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                </div>
                             </div>
 
                             <!-- Articles -->
@@ -192,7 +159,7 @@
                                                         value="{{ $detail->prix_vente }}" step="0.01" min="0"
                                                         required>
                                                 </div>
-                                                <div class="col-md-1 mb-3">
+                                                <div class="col-md-2 mb-3">
                                                     <label class="small">Stock Dispo.</label>
                                                     <input type="text" class="form-control stock-disponible" readonly
                                                         placeholder="0">
@@ -221,6 +188,36 @@
                             </div>
                         </form>
                     </div>
+                </div>
+            </div>
+
+            <div class="col-lg-2">
+                <div style="position: sticky; top: 80px;">
+
+                    <!-- Nb articles -->
+                    <div class="card mb-3 border-0 shadow-sm">
+                        <div class="card-body text-center py-3"
+                             style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px;">
+                            <div class="text-white mb-1">
+                                <i class="bi bi-box-seam fs-3"></i>
+                            </div>
+                            <p class="text-white-50 small mb-1 fw-semibold text-uppercase" style="font-size:.7rem; letter-spacing:.05rem;">Articles</p>
+                            <h3 id="articles-count" class="fw-bold text-white mb-0">{{ $vente->details->count() }}</h3>
+                        </div>
+                    </div>
+
+                    <!-- Montant total -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center py-3"
+                             style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border-radius: 8px;">
+                            <div class="text-white mb-1">
+                                <i class="bi bi-cash-stack fs-3"></i>
+                            </div>
+                            <p class="text-white-50 small mb-1 fw-semibold text-uppercase" style="font-size:.7rem; letter-spacing:.05rem;">Montant Total</p>
+                            <h6 id="total-display" class="fw-bold text-white mb-0">{{ number_format($vente->montant_total, 0, ',', ' ') }} FCFA</h6>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -376,8 +373,9 @@
             // Initialiser Select2 sur la nouvelle ligne
             initSelect2Article(newArticle.querySelector('.select2-article'));
             initSelect2Depot(newArticle.querySelector('.select2-depot'));
-            // Ajouter les �v�nements aux nouveaux champs
+            // Ajouter les événements aux nouveaux champs
             addArticleEvents(newArticle);
+            updateTotal();
         });
 
         // Supprimer un article
@@ -390,6 +388,7 @@
                     const hadAddBtn = !!row.querySelector('.add-article');
                     $(row).find('.select2-article, .select2-depot').select2('destroy');
                     row.remove();
+                    updateTotal();
                     // Si la ligne supprimée avait le bouton add-article, l'ajouter à la nouvelle dernière ligne
                     if (hadAddBtn) {
                         const newLastRow = container.querySelector('.article-row:last-child');
@@ -410,24 +409,42 @@
             }
         });
 
-        // Fonction pour ajouter les �v�nements � une ligne d'article
+        // Calculer et afficher le montant total et le nombre d'articles
+        function updateTotal() {
+            let total = 0;
+            document.querySelectorAll('.article-row').forEach(function(row) {
+                const qte = parseFloat(row.querySelector('.quantite-input').value) || 0;
+                const prix = parseFloat(row.querySelector('.prix-vente-input').value) || 0;
+                total += qte * prix;
+            });
+            document.getElementById('total-display').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+            document.getElementById('articles-count').textContent = document.querySelectorAll('.article-row').length;
+        }
+
+        // Fonction pour ajouter les événements à une ligne d'article
         function addArticleEvents(row) {
             const articleSelect = row.querySelector('.article-select');
             const depotSelect = row.querySelector('.depot-select');
             const stockInput = row.querySelector('.stock-disponible');
             const prixVenteInput = row.querySelector('.prix-vente-input');
+            const quantiteInput = row.querySelector('.quantite-input');
 
             // Charger le prix avec Select2
             $(articleSelect).on('select2:select', function(e) {
                 const data = e.params.data;
                 if (data.prix) prixVenteInput.value = data.prix;
                 checkStock(row);
+                updateTotal();
             });
 
             // Vérifier le stock avec Select2
             $(depotSelect).on('select2:select', function() {
                 checkStock(row);
             });
+
+            // Mise à jour du total à la saisie
+            prixVenteInput.addEventListener('input', updateTotal);
+            quantiteInput.addEventListener('input', updateTotal);
 
             // Charger le stock initial si les deux champs sont remplis
             if (articleSelect.value && depotSelect.value) {
@@ -482,6 +499,7 @@
             document.querySelectorAll('.article-row').forEach(row => {
                 addArticleEvents(row);
             });
+            updateTotal();
         });
     </script>
 @endsection

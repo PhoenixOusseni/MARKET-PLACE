@@ -24,7 +24,7 @@
 
     <section class="section">
         <div class="row">
-            <div class="col-lg-12">
+            <div class="col-lg-8">
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">Modification du Décaissement N° {{ $decaissement->id }}</h5>
@@ -69,7 +69,8 @@
                                                 @foreach ($achats as $achat)
                                                     <option value="{{ $achat->id }}"
                                                         {{ $decaissement->achat_id == $achat->id ? 'selected' : '' }}>
-                                                        {{ $achat->numero_achat }} - {{ $achat->fournisseur->nom ?? 'N/A' }}
+                                                        {{ $achat->numero_achat }} -
+                                                        {{ $achat->fournisseur->nom ?? 'N/A' }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -154,6 +155,18 @@
                                 </div>
                             </div>
                         </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Informations</h5>
+                        <hr>
+                        <p class="mb-1"><strong>Créé le :</strong>
+                            {{ $decaissement->created_at->format('d/m/Y H:i') }}</p>
+                        <p class="mb-1"><strong>Dernière modification :</strong>
+                            {{ $decaissement->updated_at->format('d/m/Y H:i') }}</p>
                     </div>
                 </div>
             </div>

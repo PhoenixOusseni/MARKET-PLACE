@@ -22,7 +22,7 @@
 
     <section class="section">
         <div class="row">
-            <div class="col-lg-12">
+            <div class="col-lg-8">
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">Enregistrer un Nouvel Encaissement</h5>
@@ -179,6 +179,31 @@
                                 </button>
                             </div>
                         </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Conseils pour l'Enregistrement</h5>
+                        <hr>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle text-success"></i> Assurez-vous de sélectionner une vente valide pour que les informations du client et le montant total soient remplis automatiquement.
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle text-success"></i> Le montant encaissé doit être supérieur à 0 et ne peut pas dépasser le montant total de la vente.
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle text-success"></i> Si le paiement est effectué par chèque ou virement, n'oubliez pas de sélectionner la banque correspondante.
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle text-success"></i> Pour les paiements en espèces, vous pouvez sélectionner la caisse de réception.
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle text-success"></i> Utilisez le champ de référence pour ajouter des détails supplémentaires sur le paiement, comme un numéro de chèque ou une note de virement.
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>

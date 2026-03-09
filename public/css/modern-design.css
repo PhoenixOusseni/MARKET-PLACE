@@ -906,7 +906,7 @@ main {
 }
 
 .table thead {
-    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    background: #3b82f6;
 }
 
 .table thead th {
@@ -1435,43 +1435,93 @@ main {
 /* ---- Page Title / Header Section ---- */
 
 .pagetitle {
-    padding: 1.25rem 0 1.5rem;
-    margin-bottom: 0.5rem;
+    position: relative;
+    padding: 1.6rem 2rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(37, 99, 235, 0.25), 0 2px 8px rgba(0,0,0,0.18);
+}
+
+/* Decorative blobs */
+.pagetitle::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 180px;
+    height: 180px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.pagetitle::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    right: 80px;
+    width: 240px;
+    height: 240px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+    pointer-events: none;
 }
 
 .pagetitle h1,
 .pagetitle h3 {
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 0.25rem;
+    color: #ffffff;
+    margin-bottom: 0.2rem;
     line-height: 1.3;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    position: relative;
+    z-index: 1;
 }
 
 .pagetitle .breadcrumb {
     background: none;
     padding: 0;
     margin: 0;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
+    position: relative;
+    z-index: 1;
 }
 
 .pagetitle .breadcrumb-item a {
-    color: #2563eb;
+    color: rgba(255,255,255,0.75);
     text-decoration: none;
     font-weight: 500;
+    transition: color 0.2s;
 }
 
 .pagetitle .breadcrumb-item a:hover {
-    color: #1e40af;
-    text-decoration: underline;
+    color: #ffffff;
+    text-decoration: none;
 }
 
 .pagetitle .breadcrumb-item.active {
-    color: #6b7280;
+    color: rgba(255,255,255,0.55);
 }
 
 .pagetitle .breadcrumb-item + .breadcrumb-item::before {
-    color: #9ca3af;
+    color: rgba(255,255,255,0.35);
+}
+
+/* Button inside pagetitle stays on top of decorations */
+.pagetitle .btn,
+.pagetitle a.btn {
+    position: relative;
+    z-index: 1;
+}
+
+/* Accent left border line */
+.pagetitle > * {
+    position: relative;
+    z-index: 1;
 }
 
 /* ---- Action Buttons in Page Header ---- */
@@ -1709,19 +1759,18 @@ main {
 
 /* ---- Table Enhancements ---- */
 
-/* Dark header for ALL tables — override bootstrap table-light/table-striped */
+/* Blue & white header for ALL tables */
 .table thead th,
 .table > thead > tr > th {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%) !important;
+    background: #3b82f6 !important;
     color: #ffffff !important;
     font-size: 0.78rem !important;
     font-weight: 600 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.06em !important;
     padding: 0.875rem 1rem !important;
-    border: none !important;
-    /* Reset bootstrap CSS variables on th */
-    --bs-table-bg: transparent;
+    border-bottom: 2px solid #2563eb !important;
+    --bs-table-bg: #3b82f6;
     --bs-table-color: #ffffff;
 }
 
@@ -1729,14 +1778,14 @@ main {
 .table-light thead,
 .table-striped thead,
 thead.table-light {
-    --bs-table-bg: transparent !important;
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%) !important;
+    --bs-table-bg: #3b82f6 !important;
+    background: #3b82f6 !important;
 }
 
 .table-light thead th,
 .table-striped thead th,
 thead.table-light th {
-    background: transparent !important; /* inherit from thead gradient */
+    background: transparent !important;
     color: #ffffff !important;
 }
 

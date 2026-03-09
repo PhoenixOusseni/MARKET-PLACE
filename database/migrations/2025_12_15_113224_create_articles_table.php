@@ -18,7 +18,7 @@ return new class extends Migration
             $table->text('reference')->nullable();
             $table->decimal('prix_achat', 10, 2);
             $table->decimal('prix_vente', 10, 2);
-            $table->integer('seuil')->default(10);
+            $table->integer('seuil')->nullable();
             $table->integer('stock')->default(0);
             $table->string('code_barre')->nullable()->unique();
             $table->timestamps();

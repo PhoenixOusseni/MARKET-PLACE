@@ -22,7 +22,7 @@
 
     <section class="section">
         <div class="row">
-            <div class="col-lg-12">
+            <div class="col-lg-8">
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">Créer un nouveau Décaissement</h5>
@@ -184,6 +184,17 @@
                                 </div>
                             </div>
                         </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Conseils</h5>
+                        <hr>
+                        <p class="card-text">- Sélectionnez l'achat correspondant pour pré-remplir les informations.</p>
+                        <p class="card-text">- Le montant du reste se calcule automatiquement en fonction du montant total et du montant décaissé.</p>
+                        <p class="card-text">- Assurez-vous de choisir le mode de paiement approprié pour une meilleure traçabilité.</p>
                     </div>
                 </div>
             </div>

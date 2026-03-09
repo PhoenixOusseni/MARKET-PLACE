@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-<title>SAFRECO - GSM</title>
+<title>MARKET PLACE</title>
 <meta content="Système de gestion de stocks et de trésorerie - SAFRECO GSM" name="description">
 <meta content="safreco, gsm, gestion, stock, trésorerie" name="keywords">
 

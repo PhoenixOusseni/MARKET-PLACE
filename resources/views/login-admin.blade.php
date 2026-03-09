@@ -7,232 +7,316 @@
     <title>SAFRECO - GSM | Connexion</title>
     <meta content="Système de gestion de stocks et de trésorerie - SAFRECO GSM" name="description">
 
-    <!-- Favicons -->
+    <!-- Favicon -->
     <link href="{{ asset('images/logo_gcm.jpeg') }}" rel="icon">
 
     <!-- Google Fonts -->
     <link href="https://fonts.gstatic.com" rel="preconnect">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --blue-600: #2563eb;
+            --blue-700: #1d4ed8;
+            --blue-900: #1e3a8a;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-100: #f1f5f9;
+            --white: #ffffff;
         }
 
         body {
             font-family: 'Inter', sans-serif;
             min-height: 100vh;
-            background: #0f172a;
+            background: var(--slate-900);
+            display: flex;
+            align-items: stretch;
             overflow: hidden;
         }
 
-        /* ── LEFT PANEL ── */
-        .login-left {
-            position: fixed;
-            left: 0;
-            top: 0;
-            width: 55%;
-            height: 100vh;
-            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 40%, #1a2744 70%, #0d2137 100%);
+        /* ════════════════════════════════
+           MESH / GRID BACKGROUND (LEFT)
+        ════════════════════════════════ */
+        .panel-left {
+            flex: 0 0 52%;
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            background: #060b18;
         }
 
-        /* Animated background orbs */
-        .orb {
+        /* Radial gradient base */
+        .panel-left::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 20%, rgba(37,99,235,0.22) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(99,102,241,0.18) 0%, transparent 55%),
+                radial-gradient(ellipse 40% 40% at 55% 50%, rgba(6,182,212,0.10) 0%, transparent 60%);
+            z-index: 0;
+        }
+
+        /* Dot grid overlay */
+        .panel-left::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+            background-size: 28px 28px;
+            z-index: 0;
+        }
+
+        /* Glow orbs */
+        .glow {
             position: absolute;
             border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.25;
-            animation: float 8s ease-in-out infinite;
+            filter: blur(90px);
+            z-index: 0;
+            animation: pulse-glow 7s ease-in-out infinite;
+        }
+        .glow-1 { width: 380px; height: 380px; background: rgba(37,99,235,0.28); top: -80px; left: -60px; animation-delay: 0s; }
+        .glow-2 { width: 280px; height: 280px; background: rgba(99,102,241,0.22); bottom: 40px; right: -40px; animation-delay: 3.5s; }
+        .glow-3 { width: 180px; height: 180px; background: rgba(6,182,212,0.18); top: 55%; left: 55%; animation-delay: 1.8s; }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%       { opacity: 0.7; transform: scale(1.08); }
         }
 
-        .orb-1 {
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, #3b82f6, #1d4ed8);
-            top: -100px;
-            left: -80px;
-            animation-delay: 0s;
-        }
-
-        .orb-2 {
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, #06b6d4, #0891b2);
-            bottom: 60px;
-            right: -60px;
-            animation-delay: 3s;
-        }
-
-        .orb-3 {
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, #6366f1, #4338ca);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            animation-delay: 1.5s;
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0) scale(1);
-            }
-
-            50% {
-                transform: translateY(-30px) scale(1.05);
-            }
-        }
-
-        .left-content {
+        /* ── Brand content ── */
+        .brand-content {
             position: relative;
             z-index: 2;
             text-align: center;
             padding: 2rem;
+            animation: fadeSlideUp 0.8s ease both;
         }
 
-        .brand-logo {
-            width: 100px;
-            height: 100px;
-            border-radius: 5px;
-            object-fit: cover;
-            border: 3px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+        .logo-ring {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             margin-bottom: 2rem;
         }
 
-        .brand-title {
-            font-size: 2.4rem;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: -0.5px;
-            margin-bottom: 0.5rem;
+        .logo-ring::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(37,99,235,0.6), rgba(99,102,241,0.4), rgba(6,182,212,0.3));
+            animation: spin-ring 8s linear infinite;
         }
 
-        .brand-subtitle {
-            font-size: 1rem;
-            color: rgba(255, 255, 255, 0.55);
-            font-weight: 400;
-            max-width: 340px;
-            line-height: 1.6;
-            margin: 0 auto 2.5rem;
+        .logo-ring::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 18px;
+            background: #060b18;
         }
 
-        /* Stats badges */
-        .stats-row {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
+        @keyframes spin-ring {
+            0%   { transform: rotate(0deg);   }
+            100% { transform: rotate(360deg); }
         }
 
-        .stat-badge {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 5px;
-            padding: 0.8rem 1.4rem;
-            backdrop-filter: blur(10px);
-            text-align: center;
-        }
-
-        .stat-badge .stat-icon {
-            font-size: 1.4rem;
-            color: #60a5fa;
+        .brand-logo {
+            width: 88px;
+            height: 88px;
+            border-radius: 14px;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
             display: block;
+        }
+
+        .brand-name {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1px;
+            line-height: 1;
             margin-bottom: 0.3rem;
         }
 
-        .stat-badge .stat-label {
-            font-size: 0.7rem;
-            color: rgba(255, 255, 255, 0.5);
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .brand-name span {
+            background: linear-gradient(90deg, #60a5fa, #a5b4fc, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        /* ── RIGHT PANEL ── */
-        .login-right {
-            position: fixed;
-            right: 0;
-            top: 0;
-            width: 45%;
-            height: 100vh;
+        .brand-tagline {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.45);
+            font-weight: 400;
+            max-width: 320px;
+            line-height: 1.65;
+            margin: 0 auto 2.8rem;
+        }
+
+        /* Feature pills */
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 0.75rem 1.1rem;
+            backdrop-filter: blur(8px);
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .feature-item:hover {
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(255,255,255,0.14);
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .fi-blue   { background: rgba(37,99,235,0.25);  color: #93c5fd; }
+        .fi-indigo { background: rgba(99,102,241,0.25); color: #a5b4fc; }
+        .fi-cyan   { background: rgba(6,182,212,0.25);  color: #67e8f9; }
+        .fi-green  { background: rgba(16,185,129,0.25); color: #6ee7b7; }
+
+        .feature-text {
+            text-align: left;
+        }
+
+        .feature-text strong {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .feature-text small {
+            font-size: 0.73rem;
+            color: rgba(255,255,255,0.38);
+        }
+
+        /* ════════════════════════════════
+           RIGHT PANEL — FORM
+        ════════════════════════════════ */
+        .panel-right {
+            flex: 0 0 48%;
             background: #f8fafc;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow-y: auto;
+            position: relative;
         }
 
-        .login-form-wrapper {
+        /* Subtle top-right gradient blob */
+        .panel-right::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(37,99,235,0.06), transparent 70%);
+            pointer-events: none;
+        }
+
+        .form-container {
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
             padding: 2.5rem 2rem;
+            animation: fadeSlideUp 0.7s 0.15s ease both;
         }
 
-        .form-header {
+        /* ── Header ── */
+        .form-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--blue-600);
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            background: rgba(37,99,235,0.08);
+            border: 1px solid rgba(37,99,235,0.18);
+            border-radius: 100px;
+            padding: 0.3rem 0.85rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .form-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.6px;
+            line-height: 1.15;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-subtitle {
+            font-size: 0.88rem;
+            color: #64748b;
+            font-weight: 400;
             margin-bottom: 2rem;
         }
 
-        .form-header .welcome-text {
-            font-size: 0.85rem;
+        /* ── Separator ── */
+        .sep {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e2e8f0 30%, #e2e8f0 70%, transparent);
+            margin-bottom: 1.8rem;
+        }
+
+        /* ── Field group ── */
+        .field-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .field-label {
+            font-size: 0.78rem;
             font-weight: 600;
-            color: #3b82f6;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 0.5rem;
-        }
-
-        .form-header h1 {
-            font-size: 1.9rem;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: -0.5px;
-            margin-bottom: 0.4rem;
-        }
-
-        .form-header p {
-            color: #64748b;
-            font-size: 0.9rem;
-            font-weight: 400;
-        }
-
-        /* Form inputs */
-        .form-floating-custom {
-            position: relative;
-            margin-bottom: 1.2rem;
-        }
-
-        .form-floating-custom label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #475569;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 0.4rem;
+            color: #334155;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.45rem;
             display: block;
         }
 
-        .input-with-icon {
+        .field-wrap {
             position: relative;
         }
 
-        .input-with-icon .input-icon {
+        .field-wrap .f-icon {
             position: absolute;
             left: 14px;
             top: 50%;
@@ -241,225 +325,261 @@
             font-size: 1rem;
             pointer-events: none;
             transition: color 0.2s;
+            z-index: 1;
         }
 
-        .input-with-icon input {
+        .field-wrap input {
             width: 100%;
-            padding: 0.85rem 1rem 0.85rem 2.8rem;
+            padding: 0.82rem 1rem 0.82rem 2.75rem;
             border: 1.5px solid #e2e8f0;
-            border-radius: 5px;
-            font-size: 0.95rem;
+            border-radius: 10px;
+            font-size: 0.93rem;
             font-family: 'Inter', sans-serif;
-            color: #1e293b;
-            background: #ffffff;
-            transition: all 0.2s ease;
+            color: #0f172a;
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
             outline: none;
         }
 
-        .input-with-icon input:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        .field-wrap input::placeholder { color: #c8d3e0; }
+
+        .field-wrap input:focus {
+            border-color: var(--blue-600);
+            box-shadow: 0 0 0 3.5px rgba(37,99,235,0.12);
         }
 
-        .input-with-icon input:focus+.input-icon,
-        .input-with-icon input:focus~.input-icon {
-            color: #3b82f6;
+        .field-wrap input:focus + .f-icon,
+        .field-wrap input:focus ~ .f-icon {
+            color: var(--blue-600);
         }
 
-        /* Fix icon position for when it's before the input in DOM */
-        .input-with-icon .input-icon {
-            z-index: 2;
+        .field-wrap input.is-invalid { border-color: #ef4444; }
+        .field-wrap input.is-invalid:focus { box-shadow: 0 0 0 3.5px rgba(239,68,68,0.1); }
+
+        .field-error {
+            font-size: 0.76rem;
+            color: #ef4444;
+            margin-top: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
         }
 
-        .input-with-icon input.is-invalid {
-            border-color: #ef4444;
-        }
-
-        .input-with-icon input.is-invalid:focus {
-            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
-        }
-
-        /* Toggle password */
-        .toggle-password {
+        /* toggle pw */
+        .btn-toggle-pw {
             position: absolute;
-            right: 14px;
+            right: 12px;
             top: 50%;
             transform: translateY(-50%);
             background: none;
             border: none;
             color: #94a3b8;
             cursor: pointer;
-            padding: 0;
+            padding: 4px;
+            border-radius: 6px;
             font-size: 1rem;
-            transition: color 0.2s;
+            transition: color 0.2s, background 0.2s;
+            z-index: 2;
         }
+        .btn-toggle-pw:hover { color: var(--blue-600); background: rgba(37,99,235,0.07); }
 
-        .toggle-password:hover {
-            color: #3b82f6;
-        }
-
-        /* Remember me */
+        /* ── Remember row ── */
         .remember-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.6rem;
         }
 
-        .custom-check {
+        .check-label {
             display: flex;
             align-items: center;
             gap: 0.5rem;
             cursor: pointer;
         }
 
-        .custom-check input[type="checkbox"] {
-            width: 17px;
-            height: 17px;
-            border-radius: 5px;
-            border: 1.5px solid #cbd5e1;
-            accent-color: #3b82f6;
+        .check-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--blue-600);
+            border-radius: 4px;
             cursor: pointer;
         }
 
-        .custom-check span {
-            font-size: 0.85rem;
+        .check-label span {
+            font-size: 0.83rem;
             color: #475569;
             font-weight: 500;
         }
 
-        /* Submit button */
-        .btn-login {
-            width: 100%;
-            padding: 0.9rem;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            border: none;
-            border-radius: 5px;
-            color: white;
-            font-size: 0.95rem;
-            font-weight: 600;
-            font-family: 'Inter', sans-serif;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35);
-            letter-spacing: 0.2px;
-        }
-
-        .btn-login:hover {
-            background: linear-gradient(135deg, #1d4ed8, #1e40af);
-            transform: translateY(-1px);
-            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.45);
-        }
-
-        .btn-login:active {
-            transform: translateY(0);
-        }
-
-        /* Alerts */
-        .alert-custom {
-            border: none;
-            border-radius: 5px;
-            padding: 0.9rem 1rem;
-            font-size: 0.85rem;
+        /* ── Alerts ── */
+        .alert-box {
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            font-size: 0.83rem;
             margin-bottom: 1.2rem;
             display: flex;
             align-items: flex-start;
-            gap: 0.6rem;
+            gap: 0.65rem;
+            animation: fadeSlideUp 0.4s ease both;
         }
 
-        .alert-custom.danger {
-            background: #fef2f2;
-            color: #991b1b;
-            border-left: 4px solid #ef4444;
+        .alert-box.is-error {
+            background: #fff1f2;
+            color: #9f1239;
+            border: 1px solid #fecdd3;
         }
 
-        .alert-custom.success {
+        .alert-box.is-success {
             background: #f0fdf4;
-            color: #166534;
-            border-left: 4px solid #22c55e;
+            color: #14532d;
+            border: 1px solid #bbf7d0;
         }
 
-        .alert-custom .alert-icon {
-            font-size: 1.1rem;
-            flex-shrink: 0;
-            margin-top: 1px;
-        }
+        .alert-box .a-icon { font-size: 1.05rem; flex-shrink: 0; margin-top: 1px; }
 
-        .alert-custom .btn-close-alert {
+        .alert-box .a-close {
             margin-left: auto;
             background: none;
             border: none;
-            font-size: 1rem;
             cursor: pointer;
             opacity: 0.5;
-            padding: 0;
             color: inherit;
+            padding: 0;
+            font-size: 0.9rem;
             flex-shrink: 0;
+            transition: opacity 0.2s;
         }
+        .alert-box .a-close:hover { opacity: 1; }
 
-        .alert-custom .btn-close-alert:hover {
-            opacity: 1;
-        }
-
-        .invalid-text {
-            font-size: 0.78rem;
-            color: #ef4444;
-            margin-top: 0.3rem;
-            display: block;
-        }
-
-        /* Footer */
-        .form-footer {
-            margin-top: 2rem;
-            text-align: center;
-            color: #94a3b8;
-            font-size: 0.8rem;
-        }
-
-        .form-footer a {
-            color: #3b82f6;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .divider {
+        /* ── Submit button ── */
+        .btn-submit {
+            width: 100%;
+            padding: 0.88rem 1rem;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.93rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 0.8rem;
-            margin: 1.5rem 0;
-            color: #cbd5e1;
-            font-size: 0.78rem;
+            justify-content: center;
+            gap: 0.55rem;
+            box-shadow: 0 4px 14px rgba(37,99,235,0.38), 0 1px 3px rgba(37,99,235,0.2);
+            transition: all 0.22s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.15px;
         }
 
-        .divider::before,
-        .divider::after {
+        .btn-submit::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+            border-radius: inherit;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37,99,235,0.45), 0 2px 6px rgba(37,99,235,0.25);
+        }
+
+        .btn-submit:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(37,99,235,0.3); }
+
+        .btn-submit.loading .btn-text { opacity: 0; }
+        .btn-submit.loading .btn-spinner { display: flex; }
+
+        .btn-spinner {
+            display: none;
+            position: absolute;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .spinner-ring {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Divider ── */
+        .divider-line {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 1.6rem 0 1rem;
+        }
+        .divider-line::before,
+        .divider-line::after {
             content: '';
             flex: 1;
             height: 1px;
-            background: #e2e8f0;
+            background: #e8edf3;
+        }
+        .divider-line span {
+            font-size: 0.73rem;
+            color: #b0bec5;
+            font-weight: 500;
+            white-space: nowrap;
+            letter-spacing: 0.4px;
         }
 
-        /* Responsive */
-        @media (max-width: 992px) {
-            .login-left {
-                display: none;
-            }
+        /* ── Security badge ── */
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-bottom: 0.8rem;
+        }
+        .security-badge i { color: #22c55e; }
 
-            .login-right {
-                width: 100%;
-                background: linear-gradient(135deg, #0f172a, #1e3a5f);
-            }
+        /* ── Footer ── */
+        .form-footer {
+            text-align: center;
+            font-size: 0.76rem;
+            color: #b0bec5;
+        }
+        .form-footer a { color: var(--blue-600); text-decoration: none; font-weight: 500; }
+        .form-footer a:hover { text-decoration: underline; }
 
-            .login-form-wrapper {
-                background: white;
-                border-radius: 5px;
-                box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
-                padding: 2.5rem;
-                margin: 1.5rem;
+        /* ════════════════════════════════
+           ANIMATIONS
+        ════════════════════════════════ */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0);    }
+        }
+
+        /* ════════════════════════════════
+           RESPONSIVE
+        ════════════════════════════════ */
+        @media (max-width: 900px) {
+            body { overflow-y: auto; }
+            .panel-left { display: none; }
+            .panel-right {
+                flex: 1;
+                min-height: 100vh;
+                background: linear-gradient(135deg, #060b18, #0f172a 50%, #1e3a8a);
+            }
+            .panel-right::before { display: none; }
+            .form-container {
+                background: #fff;
+                border-radius: 20px;
+                box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+                padding: 2.5rem 2rem;
+                margin: 2rem 1rem;
             }
         }
     </style>
@@ -467,154 +587,178 @@
 
 <body>
 
-    <!-- LEFT PANEL -->
-    <div class="login-left">
-        <!-- Animated orbs -->
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
+    <!-- ════ LEFT PANEL ════ -->
+    <div class="panel-left">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
 
-        <div class="left-content">
-            <img src="{{ asset('images/logo_gcm.jpeg') }}" alt="Logo SAFRECO" class="brand-logo">
-            <div class="brand-title">SAFRECO GSM</div>
-            <p class="brand-subtitle">
-                Système intégré de gestion de stocks,<br>de ventes et de trésorerie
+        <div class="brand-content">
+            <div class="logo-ring">
+                <img src="{{ asset('images/logo_gcm.jpeg') }}" alt="SAFRECO" class="brand-logo">
+            </div>
+
+            <div class="brand-name">MARKET <span>PLACE</span></div>
+            <p class="brand-tagline">
+                Plateforme intégrée de gestion de stocks,<br>de ventes et de trésorerie
             </p>
-            <div class="stats-row">
-                <div class="stat-badge">
-                    <i class="bi bi-box-seam stat-icon"></i>
-                    <span class="stat-label">Stocks</span>
+
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon fi-blue"><i class="bi bi-box-seam-fill"></i></div>
+                    <div class="feature-text">
+                        <strong>Gestion des stocks</strong>
+                        <small>Suivi en temps réel</small>
+                    </div>
                 </div>
-                <div class="stat-badge">
-                    <i class="bi bi-cart3 stat-icon"></i>
-                    <span class="stat-label">Ventes</span>
+                <div class="feature-item">
+                    <div class="feature-icon fi-indigo"><i class="bi bi-cart-check-fill"></i></div>
+                    <div class="feature-text">
+                        <strong>Suivi des ventes</strong>
+                        <small>Historique & rapports</small>
+                    </div>
                 </div>
-                <div class="stat-badge">
-                    <i class="bi bi-wallet2 stat-icon"></i>
-                    <span class="stat-label">Trésorerie</span>
+                <div class="feature-item">
+                    <div class="feature-icon fi-cyan"><i class="bi bi-wallet2"></i></div>
+                    <div class="feature-text">
+                        <strong>Trésorerie</strong>
+                        <small>Flux & soldes</small>
+                    </div>
                 </div>
-                <div class="stat-badge">
-                    <i class="bi bi-graph-up-arrow stat-icon"></i>
-                    <span class="stat-label">Rapports</span>
+                <div class="feature-item">
+                    <div class="feature-icon fi-green"><i class="bi bi-graph-up-arrow"></i></div>
+                    <div class="feature-text">
+                        <strong>Analyses & rapports</strong>
+                        <small>Tableaux de bord</small>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- RIGHT PANEL -->
-    <div class="login-right">
-        <div class="login-form-wrapper">
+    <!-- ════ RIGHT PANEL ════ -->
+    <div class="panel-right">
+        <div class="form-container">
 
-            <div class="form-header">
-                <div class="welcome-text">Bienvenue</div>
-                <h1>Connexion</h1>
-                <p>Accédez à votre espace de gestion</p>
+            <!-- Header -->
+            <div class="form-eyebrow">
+                <i class="bi bi-shield-lock-fill"></i> Espace sécurisé
             </div>
+            <h1 class="form-title">Connexion<br>administrateur</h1>
+            <p class="form-subtitle">Entrez vos identifiants pour accéder au tableau de bord.</p>
 
-            {{-- Alerts --}}
+            <div class="sep"></div>
+
+            {{-- ── Alerts ── --}}
             @if ($errors->any())
-                <div class="alert-custom danger">
-                    <i class="bi bi-exclamation-circle-fill alert-icon"></i>
+                <div class="alert-box is-error">
+                    <i class="bi bi-exclamation-circle-fill a-icon"></i>
                     <div>
-                        <strong>Erreur !</strong>
+                        <strong>Identifiants incorrects</strong>
                         <ul class="mb-0 mt-1 ps-3">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
                             @endforeach
                         </ul>
                     </div>
-                    <button class="btn-close-alert" onclick="this.closest('.alert-custom').remove()">
-                        <i class="bi bi-x-lg"></i>
-                    </button>
+                    <button class="a-close" onclick="this.closest('.alert-box').remove()"><i class="bi bi-x-lg"></i></button>
                 </div>
             @endif
 
             @if (session('error'))
-                <div class="alert-custom danger">
-                    <i class="bi bi-exclamation-circle-fill alert-icon"></i>
-                    <div><strong>Erreur !</strong> {{ session('error') }}</div>
-                    <button class="btn-close-alert" onclick="this.closest('.alert-custom').remove()">
-                        <i class="bi bi-x-lg"></i>
-                    </button>
+                <div class="alert-box is-error">
+                    <i class="bi bi-exclamation-circle-fill a-icon"></i>
+                    <div><strong>Erreur : </strong>{{ session('error') }}</div>
+                    <button class="a-close" onclick="this.closest('.alert-box').remove()"><i class="bi bi-x-lg"></i></button>
                 </div>
             @endif
 
             @if (session('success'))
-                <div class="alert-custom success">
-                    <i class="bi bi-check-circle-fill alert-icon"></i>
-                    <div><strong>Succès !</strong> {{ session('success') }}</div>
-                    <button class="btn-close-alert" onclick="this.closest('.alert-custom').remove()">
-                        <i class="bi bi-x-lg"></i>
-                    </button>
+                <div class="alert-box is-success">
+                    <i class="bi bi-check-circle-fill a-icon"></i>
+                    <div><strong>Succès : </strong>{{ session('success') }}</div>
+                    <button class="a-close" onclick="this.closest('.alert-box').remove()"><i class="bi bi-x-lg"></i></button>
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('login_admin') }}">
+            <form method="POST" action="{{ route('login_admin') }}" id="loginForm">
                 @csrf
 
                 {{-- Email --}}
-                <div class="form-floating-custom">
-                    <label for="email">Adresse e-mail</label>
-                    <div class="input-with-icon">
-                        <i class="bi bi-envelope input-icon"></i>
-                        <input type="text" name="email" id="email" placeholder="exemple@email.com"
-                            value="{{ old('email', 's-admin@gmail.com') }}" class="@error('email') is-invalid @enderror"
-                            required autocomplete="email">
+                <div class="field-group">
+                    <label class="field-label" for="email">Adresse e-mail</label>
+                    <div class="field-wrap">
+                        <i class="bi bi-envelope f-icon"></i>
+                        <input type="text" name="email" id="email"
+                               placeholder="exemple@domaine.com"
+                               value="{{ old('email', 's-admin@gmail.com') }}"
+                               class="{{ $errors->has('email') ? 'is-invalid' : '' }}"
+                               required autocomplete="email">
                     </div>
                     @error('email')
-                        <span class="invalid-text"><i class="bi bi-exclamation-circle"></i> {{ $message }}</span>
+                        <span class="field-error"><i class="bi bi-exclamation-circle"></i> {{ $message }}</span>
                     @enderror
                 </div>
 
                 {{-- Password --}}
-                <div class="form-floating-custom">
-                    <label for="password">Mot de passe</label>
-                    <div class="input-with-icon" style="position:relative;">
-                        <i class="bi bi-lock input-icon"></i>
-                        <input type="password" name="password" id="password" placeholder="••••••••" value="password"
-                            class="@error('password') is-invalid @enderror" required autocomplete="current-password"
-                            style="padding-right: 3rem;">
-                        <button type="button" class="toggle-password" onclick="togglePassword()"
-                            title="Afficher/Masquer">
+                <div class="field-group">
+                    <label class="field-label" for="password">Mot de passe</label>
+                    <div class="field-wrap">
+                        <i class="bi bi-lock f-icon"></i>
+                        <input type="password" name="password" id="password"
+                               placeholder="••••••••" value="password"
+                               class="{{ $errors->has('password') ? 'is-invalid' : '' }}"
+                               required autocomplete="current-password"
+                               style="padding-right:3rem;">
+                        <button type="button" class="btn-toggle-pw" onclick="togglePw()" title="Afficher/Masquer">
                             <i class="bi bi-eye" id="eyeIcon"></i>
                         </button>
                     </div>
                     @error('password')
-                        <span class="invalid-text"><i class="bi bi-exclamation-circle"></i> {{ $message }}</span>
+                        <span class="field-error"><i class="bi bi-exclamation-circle"></i> {{ $message }}</span>
                     @enderror
                 </div>
 
                 {{-- Remember me --}}
                 <div class="remember-row">
-                    <label class="custom-check">
+                    <label class="check-label">
                         <input type="checkbox" name="remember" value="true" id="rememberMe">
                         <span>Se souvenir de moi</span>
                     </label>
                 </div>
 
                 {{-- Submit --}}
-                <button type="submit" class="btn-login">
-                    <i class="bi bi-box-arrow-in-right"></i>
-                    Se connecter
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span class="btn-text">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Se connecter
+                    </span>
+                    <span class="btn-spinner">
+                        <span class="spinner-ring"></span>
+                        Connexion en cours…
+                    </span>
                 </button>
 
-                <div class="divider">SAFRECO GSM &copy; {{ date('Y') }}</div>
+                <div class="divider-line">
+                    <span>MARKET PLACE &copy; {{ date('Y') }}</span>
+                </div>
+
+                <div class="security-badge">
+                    <i class="bi bi-shield-check"></i>
+                    Connexion sécurisée — chiffrement SSL
+                </div>
 
                 <div class="form-footer">
                     Développé par <a href="#">Safreco SARL</a>
                 </div>
-
             </form>
         </div>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
-        function togglePassword() {
+        function togglePw() {
             const input = document.getElementById('password');
-            const icon = document.getElementById('eyeIcon');
+            const icon  = document.getElementById('eyeIcon');
             if (input.type === 'password') {
                 input.type = 'text';
                 icon.classList.replace('bi-eye', 'bi-eye-slash');
@@ -623,6 +767,12 @@
                 icon.classList.replace('bi-eye-slash', 'bi-eye');
             }
         }
+
+        document.getElementById('loginForm').addEventListener('submit', function () {
+            const btn = document.getElementById('submitBtn');
+            btn.classList.add('loading');
+            btn.disabled = true;
+        });
     </script>
 
 </body>

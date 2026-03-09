@@ -40,7 +40,16 @@ class VenteController extends Controller
         $ventes = $query->orderBy('created_at', 'desc')->paginate(15);
         $clients = Client::orderBy('raison_sociale')->get();
 
-        return view('pages.ventes.index', compact('ventes', 'clients'));
+        // Statistiques globales
+        $stats = [
+            'total_ventes'        => Vente::count(),
+            'montant_total'       => Vente::sum('montant_total'),
+            'ventes_mois'         => Vente::whereMonth('date_vente', now()->month)->whereYear('date_vente', now()->year)->count(),
+            'montant_mois'        => Vente::whereMonth('date_vente', now()->month)->whereYear('date_vente', now()->year)->sum('montant_total'),
+            'nb_clients_actifs'   => Vente::distinct('client_id')->count('client_id'),
+        ];
+
+        return view('pages.ventes.index', compact('ventes', 'clients', 'stats'));
     }
 
     /**
@@ -141,7 +150,7 @@ class VenteController extends Controller
     {
         $vente = Vente::findOrFail($id);
         if ($vente->statut !== 'brouillon') {
-            return redirect()->route('ventes.show', $vente->id)
+            return redirect()->route('gestions_ventes.show', $vente->id)
                 ->with('error', 'Seules les ventes en brouillon peuvent être modifiées.');
         }
 
@@ -217,7 +226,7 @@ class VenteController extends Controller
 
             DB::commit();
 
-            return redirect()->route('ventes.show', $vente->id)
+            return redirect()->route('gestions_ventes.show', $vente->id)
                 ->with('success', 'Vente modifiée avec succès.');
         } catch (\Exception $e) {
             DB::rollBack();

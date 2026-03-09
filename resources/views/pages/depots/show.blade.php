@@ -15,17 +15,17 @@
             </div>
             <div class="d-flex gap-2">
                 <a href="{{ route('gestions_depots.index') }}" class="btn btn-primary btn-sm">
-                    <i class="bi bi-arrow-left"></i>
+                    <i class="bi bi-arrow-left"></i> Retour
                 </a>
                 <a href="{{ route('gestions_depots.edit', $depot->id) }}" class="btn btn-warning btn-sm">
-                    <i class="bi bi-pencil-square"></i>
+                    <i class="bi bi-pencil-square"></i> Modifier
                 </a>
                 <form action="{{ route('gestions_depots.destroy', $depot->id) }}" method="POST" class="d-inline"
                     onsubmit="return confirm('Êtes-vous sûr ?');">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-danger btn-sm">
-                        <i class="bi bi-trash"></i>
+                        <i class="bi bi-trash"></i> Supprimer
                     </button>
                 </form>
             </div>

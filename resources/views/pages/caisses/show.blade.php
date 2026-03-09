@@ -15,13 +15,13 @@
             </div>
             <div>
                 <a href="{{ route('gestions_caisses.index') }}" class="btn btn-primary btn-sm">
-                    <i class="bi bi-arrow-left"></i>
+                    <i class="bi bi-arrow-left"></i> Retour
                 </a>
                 <a href="{{ route('gestions_caisses.edit', $caisse->id) }}" class="btn btn-warning btn-sm">
-                    <i class="bi bi-pencil-square"></i>
+                    <i class="bi bi-pencil-square"></i> Modifier
                 </a>
                 <a href="{{ route('caisses.print', $caisse->id) }}" target="_blank" class="btn btn-success btn-sm" title="Imprimer l'état">
-                    <i class="bi bi-printer"></i>
+                    <i class="bi bi-printer"></i> Imprimer
                 </a>
             </div>
         </div>

@@ -35,7 +35,16 @@ class AchatController extends Controller
         $achats = $query->orderBy('created_at', 'desc')->paginate(15);
         $fournisseurs = Fournisseur::orderBy('nom')->get();
 
-        return view('pages.achats.index', compact('achats', 'fournisseurs'));
+        // Statistiques globales
+        $stats = [
+            'total_achats'            => Achat::count(),
+            'montant_total'           => Achat::sum('montant_total'),
+            'achats_mois'             => Achat::whereMonth('date_achat', now()->month)->whereYear('date_achat', now()->year)->count(),
+            'montant_mois'            => Achat::whereMonth('date_achat', now()->month)->whereYear('date_achat', now()->year)->sum('montant_total'),
+            'nb_fournisseurs_actifs'  => Achat::distinct('fournisseur_id')->count('fournisseur_id'),
+        ];
+
+        return view('pages.achats.index', compact('achats', 'fournisseurs', 'stats'));
     }
 
     /**

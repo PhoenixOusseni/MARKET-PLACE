@@ -182,14 +182,32 @@
                 </div>
             </div>
             <div class="col-lg-2">
-                <div class="card" style="position: sticky; top: 80px;">
-                    <div class="card-body">
-                        <h5 class="card-title mb-3">Montant total</h5>
-                        <hr>
-                        <div class="text-center">
-                            <span id="total-display" class="fw-bold fs-5 text-primary">0 FCFA</span>
+                <div style="position: sticky; top: 80px;">
+
+                    <!-- Nb articles -->
+                    <div class="card mb-3 border-0 shadow-sm">
+                        <div class="card-body text-center py-3"
+                             style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px;">
+                            <div class="text-white mb-1">
+                                <i class="bi bi-box-seam fs-3"></i>
+                            </div>
+                            <p class="text-white-50 small mb-1 fw-semibold text-uppercase" style="font-size:.7rem; letter-spacing:.05rem;">Articles</p>
+                            <h3 id="articles-count" class="fw-bold text-white mb-0">0</h3>
                         </div>
                     </div>
+
+                    <!-- Montant total -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center py-3"
+                             style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border-radius: 8px;">
+                            <div class="text-white mb-1">
+                                <i class="bi bi-cash-stack fs-3"></i>
+                            </div>
+                            <p class="text-white-50 small mb-1 fw-semibold text-uppercase" style="font-size:.7rem; letter-spacing:.05rem;">Montant Total</p>
+                            <h6 id="total-display" class="fw-bold text-white mb-0">0 FCFA</h6>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -308,6 +326,7 @@
 
             // Ajouter les événements aux nouveaux champs
             addArticleEvents(newArticle);
+            updateTotal();
         });
 
         // Supprimer un article
@@ -325,15 +344,18 @@
             }
         });
 
-        // Calculer et afficher le montant total
+        // Calculer et afficher le montant total et le nombre d'articles
         function updateTotal() {
             let total = 0;
+            let nbArticles = 0;
             document.querySelectorAll('.article-row').forEach(function(row) {
                 const qte = parseFloat(row.querySelector('.quantite-input').value) || 0;
                 const prix = parseFloat(row.querySelector('.prix-vente-input').value) || 0;
                 total += qte * prix;
+                if (qte > 0) nbArticles++;
             });
             document.getElementById('total-display').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+            document.getElementById('articles-count').textContent = document.querySelectorAll('.article-row').length;
         }
 
         // Fonction pour ajouter les événements à une ligne d'article
@@ -404,6 +426,7 @@
             initSelect2Article();
             initSelect2Depot();
             addArticleEvents(document.querySelector('.article-row'));
+            updateTotal();
         });
     </script>
 @endsection

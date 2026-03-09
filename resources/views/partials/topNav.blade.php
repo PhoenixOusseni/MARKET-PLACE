@@ -4,7 +4,7 @@
         <!-- Logo -->
         <a href="{{ route('dashboard') }}" class="topnav-logo">
             <img src="{{ asset('images/logo_gcm.jpeg') }}" alt="SAFRECO GSM">
-            <span>SAFRECO GSM</span>
+            <span>MARKET PLACE</span>
         </a>
 
         <!-- Mobile Toggler -->

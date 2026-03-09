@@ -16,21 +16,21 @@
             </div>
             <div class="d-flex gap-2">
                 <a href="{{ route('gestions_encaissements.index') }}" class="btn btn-primary btn-sm">
-                    <i class="bi bi-arrow-left"></i>
+                    <i class="bi bi-arrow-left"></i> Retour
                 </a>
                 <a href="{{ route('gestions_encaissements.edit', $encaissement->id) }}" class="btn btn-warning btn-sm">
-                    <i class="bi bi-pencil-square"></i>
+                    <i class="bi bi-pencil-square"></i> Modifier
                 </a>
                 <a href="#" class="btn btn-success btn-sm"
                     onclick="window.open('{{ route('encaissements.print', $encaissement->id) }}', '_blank')">
-                    <i class="bi bi-printer"></i>
+                    <i class="bi bi-printer"></i> Imprimer
                 </a>
                 <form action="{{ route('gestions_encaissements.destroy', $encaissement->id) }}" method="POST"
                     class="d-inline" onsubmit="return confirm('etes-vous sûr de vouloir supprimer cet encaissement ?');">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-danger btn-sm">
-                        <i class="bi bi-trash"></i>
+                        <i class="bi bi-trash"></i> Supprimer
                     </button>
                 </form>
                 @php

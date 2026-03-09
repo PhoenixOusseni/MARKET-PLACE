@@ -19,7 +19,7 @@
 
     <section class="section">
         <div class="row">
-            <div class="col-lg-12">
+            <div class="col-lg-10">
                 <!-- Filtres -->
                 <div class="card mb-3">
                     <div class="card-body">
@@ -95,8 +95,6 @@
                                             <th>Date</th>
                                             <th>N° vente</th>
                                             <th>Client</th>
-                                            <th>Véhicule</th>
-                                            <th>Chauffeur</th>
                                             <th>Montant Total</th>
                                             <th>Actions</th>
                                         </tr>
@@ -110,8 +108,6 @@
                                                 <td>{{ $vente->date_vente->format('d/m/Y') }}</td>
                                                 <td>{{ $vente->numero_vente }}</td>
                                                 <td>{{ $vente->client->raison_sociale ?? $vente->client->nom }}</td>
-                                                <td>{{ $vente->numero_vehicule ?? '-' }}</td>
-                                                <td>{{ $vente->chauffeur ?? '-' }}</td>
                                                 <td>{{ number_format($vente->montant_total, 0, ',', ' ') }}</td>
                                                 <td>
                                                     <div class="d-flex gap-2">
@@ -137,6 +133,52 @@
                                 {{ $ventes->links() }}
                             </div>
                         @endif
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <!-- Stat : Total ventes -->
+                <div class="card mb-3">
+                    <div class="card-body text-center">
+                        <div class="text-primary mb-1"><i class="bi bi-receipt fs-3"></i></div>
+                        <h6 class="card-title text-muted small mb-1">Total Ventes</h6>
+                        <h4 class="fw-bold mb-0">{{ $stats['total_ventes'] }}</h4>
+                    </div>
+                </div>
+
+                <!-- Stat : Chiffre d'affaires total -->
+                <div class="card mb-3">
+                    <div class="card-body text-center">
+                        <div class="text-success mb-1"><i class="bi bi-cash-stack fs-3"></i></div>
+                        <h6 class="card-title text-muted small mb-1">CA Total</h6>
+                        <h6 class="fw-bold mb-0">{{ number_format($stats['montant_total'], 0, ',', ' ') }}</h6>
+                    </div>
+                </div>
+
+                <!-- Stat : Ventes du mois -->
+                <div class="card mb-3">
+                    <div class="card-body text-center">
+                        <div class="text-warning mb-1"><i class="bi bi-calendar-month fs-3"></i></div>
+                        <h6 class="card-title text-muted small mb-1">Ventes ce mois</h6>
+                        <h4 class="fw-bold mb-0">{{ $stats['ventes_mois'] }}</h4>
+                    </div>
+                </div>
+
+                <!-- Stat : CA du mois -->
+                <div class="card mb-3">
+                    <div class="card-body text-center">
+                        <div class="text-info mb-1"><i class="bi bi-graph-up-arrow fs-3"></i></div>
+                        <h6 class="card-title text-muted small mb-1">CA ce mois</h6>
+                        <h6 class="fw-bold mb-0">{{ number_format($stats['montant_mois'], 0, ',', ' ') }}</h6>
+                    </div>
+                </div>
+
+                <!-- Stat : Clients actifs -->
+                <div class="card mb-3">
+                    <div class="card-body text-center">
+                        <div class="text-secondary mb-1"><i class="bi bi-people fs-3"></i></div>
+                        <h6 class="card-title text-muted small mb-1">Clients actifs</h6>
+                        <h4 class="fw-bold mb-0">{{ $stats['nb_clients_actifs'] }}</h4>
                     </div>
                 </div>
             </div>
